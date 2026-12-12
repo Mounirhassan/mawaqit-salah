@@ -1,0 +1,27 @@
+# Build output
+build/
+*/build/
+dist/
+.gradle/
+tools/rtcheck/work/
+
+# Local configuration that must never be shared
+local.properties
+keystore.properties
+
+# Signing material: never commit a key store, a certificate or a password file
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.bks
+*.pem
+*.key
+CREDENTIALS.txt
+*.apk
+
+# IDE and OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

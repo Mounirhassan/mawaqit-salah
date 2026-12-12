@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/adjust_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="16sp"
+        android:textColor="@color/text" />
+
+    <TextView
+        android:id="@+id/adjust_minus"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/btn_round"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:textColor="@color/gold"
+        android:text="−" />
+
+    <TextView
+        android:id="@+id/adjust_value"
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:fontFeatureSettings="tnum"
+        android:textColor="@color/gold"
+        android:text="0" />
+
+    <TextView
+        android:id="@+id/adjust_plus"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/btn_round"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:textColor="@color/gold"
+        android:text="+" />
+</LinearLayout>
