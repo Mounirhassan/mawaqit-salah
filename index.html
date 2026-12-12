@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mawaqit Salah 2.0 for Android</title>
+<meta name="description" content="An Android app that shows the five daily prayers, worked out on the phone itself. Version 2.0.0, about 3.3 MB, Android 8.0 or newer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mawaqit Salah 2.0 for Android">
+<meta property="og:description" content="An Android app that shows the five daily prayers, worked out on the phone itself.">
+<meta property="og:url" content="https://mounirhassan.github.io/mawaqit-salah/">
+<meta property="og:image" content="https://mounirhassan.github.io/mawaqit-salah/assets/preview-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --cream: #f6f1e6;
+  --teal: #0a3637;
+  --teal-mid: #0f4749;
+  --ink: #251f21;
+  --ink-2: #585254;
+  --hairline: #eae9ea;
+  --selected: #73a89a;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-arabic: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, "Arial", sans-serif;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+[hidden] { display: none !important; }
+.mawaqit-page {
+  max-width: 808px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+.lang-page { display: flex; flex-direction: column; gap: 48px; }
+.lang-page[dir="rtl"] { font-family: var(--font-arabic); }
+.lang-page[dir="rtl"] .file-title { font-family: var(--font-arabic); }
+
+/* head */
+.mawaqit-head { display: flex; flex-direction: column; gap: 24px; }
+.mawaqit-top { display: flex; justify-content: flex-end; }
+.file-control { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.file-control-label { color: var(--ink-2); }
+.file-choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.file-header { display: flex; flex-direction: column; gap: 24px; }
+.mawaqit-hero { display: flex; flex-direction: column; gap: 24px; }
+.file-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--teal);
+  text-wrap: balance;
+}
+.file-fact { margin: 0; color: var(--ink-2); }
+.file-intro { margin: 12px 0 0; max-width: 72ch; text-wrap: pretty; }
+.mawaqit-cta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+/* buttons */
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(37, 31, 33, 0.06);
+}
+.file-button.is-compact { padding: 0 16px; }
+.file-button[aria-pressed="true"] { background: var(--selected); border-color: var(--selected); color: #ffffff; }
+.file-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mawaqit-download {
+  min-height: 52px;
+  padding: 0 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--cream);
+  box-shadow: 0 6px 18px rgba(10, 54, 55, 0.18);
+}
+.mawaqit-download:hover { background: var(--teal-mid); border-color: var(--teal-mid); }
+.mawaqit-arrow { flex: none; }
+[dir="rtl"] .mawaqit-arrow { transform: scaleX(-1); }
+.mawaqit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+.mawaqit-meta span:not(:last-child)::after { content: "\00b7"; margin-inline: 10px; color: #a8a09b; }
+
+/* phone screens */
+.mawaqit-shots { display: flex; flex-direction: column; gap: 12px; }
+.mawaqit-phones {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 4px 2px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.mawaqit-phone { flex: 0 0 auto; width: clamp(148px, 40vw, 190px); margin: 0; scroll-snap-align: center; }
+.mawaqit-phone-frame {
+  border-radius: 26px;
+  background: var(--teal);
+  padding: 5px;
+  box-shadow: 0 8px 22px rgba(10, 54, 55, 0.16);
+}
+.mawaqit-phone-frame img { display: block; width: 100%; height: auto; border-radius: 21px; }
+.mawaqit-phone figcaption {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  text-wrap: balance;
+}
+.file-caption { margin: 0; color: var(--ink-2); font-size: 12px; line-height: 20px; }
+
+/* groups */
+.file-group { display: flex; flex-direction: column; gap: 24px; }
+.file-group-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--teal);
+}
+[dir="rtl"] .file-group-heading { font-family: var(--font-arabic); }
+.file-p { margin: 0; max-width: 72ch; }
+
+.file-rows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.file-row { display: flex; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.file-row:last-child { border-bottom: 0; }
+.file-row-main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.file-row-name { font-weight: 600; }
+.file-row-detail { color: var(--ink-2); }
+
+.file-figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.file-figure img { display: block; width: 100%; height: auto; }
+.file-figure figcaption { margin: 0; color: var(--ink-2); font-size: 12px; line-height: 20px; }
+
+.file-facts { display: flex; flex-direction: column; margin: 0; }
+.file-facts > div {
+  display: grid;
+  grid-template-columns: minmax(96px, 200px) minmax(0, 1fr);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.file-facts > div:last-child { border-bottom: 0; }
+.file-facts dt { color: var(--ink-2); padding-inline-end: 16px; }
+.file-facts dd { margin: 0; }
+
+.file-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.file-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.file-steps li:last-child { border-bottom: 0; }
+.file-steps li::before { content: counter(step) "."; color: var(--ink-2); }
+
+.mawaqit-repo { direction: ltr; unicode-bidi: isolate; }
+a { color: var(--ink); }
+.mawaqit-repo a { text-underline-offset: 3px; }
+.file-closing { margin: 0; color: var(--ink-2); }
+
+@media (max-width: 360px) {
+  .mawaqit-meta { flex-direction: column; }
+  .mawaqit-meta span:not(:last-child)::after { content: none; }
+}
+@media (min-width: 768px) {
+  .mawaqit-page { padding: 36px 36px 80px; }
+  .file-title { font-size: 36px; }
+  .mawaqit-phones { justify-content: center; overflow-x: visible; gap: 18px; }
+  .mawaqit-phone { width: 172px; }
+  .mawaqit-download { min-height: 56px; padding: 0 34px; font-size: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .file-button { transition: background-color 0.12s, border-color 0.12s, color 0.12s; }
+}
+</style>
+</head>
+<body>
+<main class="mawaqit-page">
+<div class="lang-page" id="page-en" lang="en" dir="ltr">
+<div class="mawaqit-head">
+<div class="mawaqit-top">
+<div class="file-control" role="group" aria-labelledby="lang-label-en">
+<span class="file-control-label" id="lang-label-en">Language</span>
+<div class="file-choice-row">
+<button type="button" class="file-button is-compact" data-lang="en" aria-pressed="true">English</button>
+<button type="button" class="file-button is-compact" data-lang="ar" aria-pressed="false">العربية</button>
+</div></div></div>
+<div class="mawaqit-hero">
+<header class="file-header">
+<h1 class="file-title">Mawaqit Salah</h1>
+<p class="file-fact">Version 2.0.0 for Android</p>
+<p class="file-intro">An Android app that shows the five daily prayers, worked out on the phone itself.</p>
+</header>
+<div class="mawaqit-cta">
+<a class="file-button mawaqit-download" href="https://github.com/Mounirhassan/mawaqit-salah/releases/download/v2.0.0/mawaqit-salah-2.0-8d0c5411.apk" target="_blank" rel="noopener noreferrer"><span>Download the APK</span><svg class="mawaqit-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="mawaqit-meta"><span>Version 2.0.0</span><span>about 3.3 MB</span><span>Android 8.0 or newer</span></p>
+</div></div></div>
+<div class="mawaqit-shots">
+<div class="mawaqit-phones">
+<figure class="mawaqit-phone">
+<div class="mawaqit-phone-frame"><img src="assets/main-en.png" width="822" height="1760" alt="The main screen: Isha in 0:41:12 at 6:08 PM, with Fajr, Dhuhr, Asr, Maghrib and Isha listed below."></div>
+<figcaption>Main screen, English</figcaption>
+</figure>
+<figure class="mawaqit-phone">
+<div class="mawaqit-phone-frame"><img src="assets/main-ar.png" width="822" height="1760" alt="الشاشة الرئيسية: الصلاة القادمة العصر بعد ٢:١٤:٣٧، ومواقيت الصلوات الخمس تحتها."></div>
+<figcaption>Main screen, Arabic</figcaption>
+</figure>
+<figure class="mawaqit-phone">
+<div class="mawaqit-phone-frame"><img src="assets/hijri-en.png" width="822" height="1760" alt="The Hijri calendar for Rajab 1448, one row per day with the weekday, the Gregorian date and the five prayer times."></div>
+<figcaption>Hijri month, English</figcaption>
+</figure>
+<figure class="mawaqit-phone">
+<div class="mawaqit-phone-frame"><img src="assets/hijri-ar.png" width="822" height="1760" alt="التقويم الهجري لشهر رجب ١٤٤٨، صف لكل يوم فيه اليوم والتاريخ الميلادي ومواقيت الصلوات الخمس."></div>
+<figcaption>Hijri month, Arabic</figcaption>
+</figure>
+</div>
+<p class="file-caption">Screens from version 2.0.0.</p>
+</div>
+<section class="file-group">
+<h2 class="file-group-heading">What’s new in 2.0</h2>
+<ul class="file-rows">
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">Nine languages</span><span class="file-row-detail">Arabic, Persian and Urdu turn the whole layout right to left.</span></div></li>
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">Every city</span><span class="file-row-detail">The full world city list with search, or use the phone’s own location.</span></div></li>
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">Calculation methods</span><span class="file-row-detail">Pick a calculation method and the Asr madhhab, and adjust each prayer by minutes.</span></div></li>
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">Countdown notification</span><span class="file-row-detail">A notification that stays up with the next prayer and a countdown you can set to one hour or thirty minutes.</span></div></li>
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">Hijri month table</span><span class="file-row-detail">Every day of the Hijri month with its five prayers and the Gregorian date.</span></div></li>
+</ul>
+<figure class="file-figure">
+<img src="assets/notification.png" width="822" height="322" alt="An Android notification titled Prayer countdown, showing Isha at 6:08 PM with 0:41:12 left.">
+<figcaption>The countdown notification.</figcaption>
+</figure>
+</section>
+<section class="file-group">
+<h2 class="file-group-heading">Everything on the phone</h2>
+<p class="file-p">Prayer times are worked out on the device. The app has no internet permission, so it works offline.</p>
+<dl class="file-facts">
+<div><dt>Version</dt><dd>2.0.0</dd></div>
+<div><dt>Size</dt><dd>about 3.3 MB</dd></div>
+<div><dt>Android</dt><dd>8.0 or newer</dd></div>
+<div><dt>Internet permission</dt><dd>None</dd></div>
+</dl>
+</section>
+<section class="file-group">
+<h2 class="file-group-heading">How to install</h2>
+<ol class="file-steps">
+<li><span>Download the APK on your Android phone.</span></li>
+<li><span>Open the file. Android will ask whether to allow installing from unknown sources. Allow it.</span></li>
+<li><span>Finish the install, then open the app.</span></li>
+</ol>
+</section>
+<section class="file-group">
+<h2 class="file-group-heading">Source</h2>
+<p class="file-p">The source is public under the MIT licence.</p>
+<p class="file-p"><span class="mawaqit-repo"><a href="https://github.com/Mounirhassan/mawaqit-salah">github.com/Mounirhassan/mawaqit-salah</a></span></p>
+</section>
+<p class="file-closing">Download link checked 12 Dec 2026.</p>
+</div>
+<div class="lang-page" id="page-ar" lang="ar" dir="rtl">
+<div class="mawaqit-head">
+<div class="mawaqit-top">
+<div class="file-control" role="group" aria-labelledby="lang-label-ar">
+<span class="file-control-label" id="lang-label-ar">اللغة</span>
+<div class="file-choice-row">
+<button type="button" class="file-button is-compact" data-lang="en" aria-pressed="false">English</button>
+<button type="button" class="file-button is-compact" data-lang="ar" aria-pressed="true">العربية</button>
+</div></div></div>
+<div class="mawaqit-hero">
+<header class="file-header">
+<h1 class="file-title">مواقيت الصلاة</h1>
+<p class="file-fact">الإصدار 2.0.0 لأندرويد</p>
+<p class="file-intro">تطبيق أندرويد يعرض مواقيت الصلوات الخمس، محسوبة على الهاتف نفسه.</p>
+</header>
+<div class="mawaqit-cta">
+<a class="file-button mawaqit-download" href="https://github.com/Mounirhassan/mawaqit-salah/releases/download/v2.0.0/mawaqit-salah-2.0-8d0c5411.apk" target="_blank" rel="noopener noreferrer"><span>تحميل التطبيق</span><svg class="mawaqit-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="mawaqit-meta"><span>الإصدار 2.0.0</span><span>حوالي 3.3 ميجابايت</span><span>أندرويد 8.0 أو أحدث</span></p>
+</div></div></div>
+<div class="mawaqit-shots">
+<div class="mawaqit-phones">
+<figure class="mawaqit-phone">
+<div class="mawaqit-phone-frame"><img src="assets/main-ar.png" width="822" height="1760" alt="الشاشة الرئيسية: الصلاة القادمة العصر بعد ٢:١٤:٣٧، ومواقيت الصلوات الخمس تحتها."></div>
+<figcaption>الشاشة الرئيسية، بالعربية</figcaption>
+</figure>
+<figure class="mawaqit-phone">
+<div class="mawaqit-phone-frame"><img src="assets/hijri-ar.png" width="822" height="1760" alt="التقويم الهجري لشهر رجب ١٤٤٨، صف لكل يوم فيه اليوم والتاريخ الميلادي ومواقيت الصلوات الخمس."></div>
+<figcaption>التقويم الهجري، بالعربية</figcaption>
+</figure>
+<figure class="mawaqit-phone">
+<div class="mawaqit-phone-frame"><img src="assets/main-en.png" width="822" height="1760" alt="الشاشة الرئيسية: Isha بعد 0:41:12 الساعة 6:08 م، وتحتها الفجر والظهر والعصر والمغرب والعشاء."></div>
+<figcaption>الشاشة الرئيسية، بالإنجليزية</figcaption>
+</figure>
+<figure class="mawaqit-phone">
+<div class="mawaqit-phone-frame"><img src="assets/hijri-en.png" width="822" height="1760" alt="التقويم الهجري لشهر رجب ١٤٤٨، صف لكل يوم فيه اليوم والتاريخ الميلادي ومواقيت الصلوات الخمس."></div>
+<figcaption>التقويم الهجري، بالإنجليزية</figcaption>
+</figure>
+</div>
+<p class="file-caption">شاشات من الإصدار 2.0.0.</p>
+</div>
+<section class="file-group">
+<h2 class="file-group-heading">الجديد في الإصدار 2.0</h2>
+<ul class="file-rows">
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">تسع لغات</span><span class="file-row-detail">العربية والفارسية والأردية تُقلب فيها الواجهة كلها من اليمين إلى اليسار.</span></div></li>
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">كل مدن العالم</span><span class="file-row-detail">قائمة المدن الكاملة مع البحث، أو استخدم موقع الهاتف.</span></div></li>
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">طرق حساب المواقيت</span><span class="file-row-detail">اختر طريقة الحساب ومذهب العصر، وعدّل وقت أي صلاة بالدقائق.</span></div></li>
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">إشعار بالصلاة القادمة</span><span class="file-row-detail">إشعار يبقى ظاهرًا يعرض الصلاة القادمة وعدّادًا للوقت المتبقي، تضبطه على ساعة أو نصف ساعة.</span></div></li>
+<li class="file-row"><div class="file-row-main"><span class="file-row-name">جدول الشهر الهجري</span><span class="file-row-detail">أيام الشهر الهجري كلها، مع الصلوات الخمس والتاريخ الميلادي لكل يوم.</span></div></li>
+</ul>
+<figure class="file-figure">
+<img src="assets/notification.png" width="822" height="322" alt="إشعار أندرويد بعنوان «العدّاد»، يعرض العشاء الساعة 6:08 م ومتبقي 0:41:12.">
+<figcaption>إشعار العدّاد بالصلاة القادمة.</figcaption>
+</figure>
+</section>
+<section class="file-group">
+<h2 class="file-group-heading">كل شيء على الهاتف</h2>
+<p class="file-p">تُحسب المواقيت على الجهاز نفسه. التطبيق لا يملك إذن الإنترنت، لذلك يعمل دون اتصال.</p>
+<dl class="file-facts">
+<div><dt>الإصدار</dt><dd>2.0.0</dd></div>
+<div><dt>الحجم</dt><dd>حوالي 3.3 ميجابايت</dd></div>
+<div><dt>أندرويد</dt><dd>8.0 أو أحدث</dd></div>
+<div><dt>إذن الإنترنت</dt><dd>لا يوجد</dd></div>
+</dl>
+</section>
+<section class="file-group">
+<h2 class="file-group-heading">التثبيت</h2>
+<ol class="file-steps">
+<li><span>نزّل ملف APK على هاتف أندرويد.</span></li>
+<li><span>افتح الملف. سيسألك أندرويد إن كنت تسمح بالتثبيت من مصادر غير معروفة، فوافق.</span></li>
+<li><span>أكمل التثبيت ثم افتح التطبيق.</span></li>
+</ol>
+</section>
+<section class="file-group">
+<h2 class="file-group-heading">الشيفرة المصدرية</h2>
+<p class="file-p">الشيفرة المصدرية متاحة للجميع برخصة <bdi>MIT</bdi>.</p>
+<p class="file-p"><span class="mawaqit-repo"><a href="https://github.com/Mounirhassan/mawaqit-salah">github.com/Mounirhassan/mawaqit-salah</a></span></p>
+</section>
+<p class="file-closing">فُحص رابط التنزيل في 12 ديسمبر 2026.</p>
+</div>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var pages = { en: document.getElementById('page-en'), ar: document.getElementById('page-ar') };
+  var buttons = document.querySelectorAll('[data-lang]');
+
+  function set(lang) {
+    if (lang !== 'ar') lang = 'en';
+    pages.en.hidden = lang !== 'en';
+    pages.ar.hidden = lang !== 'ar';
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute('data-lang') === lang;
+      buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest ? event.target.closest('[data-lang]') : null;
+    if (!button) return;
+    set(button.getAttribute('data-lang'));
+  });
+
+  set(window.location.hash === '#ar' ? 'ar' : 'en');
+})();
+</script>
+</body>
+</html>
