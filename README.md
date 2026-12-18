@@ -111,7 +111,7 @@ alarms or boot, no GPS.
 
 `tools/preview/render.py` renders the real layout XML, colours and strings to
 HTML for a quick look at the screens without a device. The images in
-`dist/screenshots/` come from that renderer; they are previews of the layouts,
+`assets/` come from that renderer; they are previews of the layouts,
 not captures from a running phone.
 
 ## Licence
