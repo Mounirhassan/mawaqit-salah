@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mounirhassan.github.io/mawaqit-salah/sitemap.xml
