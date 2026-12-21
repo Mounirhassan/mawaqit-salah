@@ -3,6 +3,8 @@
 A small Android prayer app. Everything is computed on the phone: there is **no
 INTERNET permission** anywhere in the manifest.
 
+**Download:** [mounirhassan.github.io/mawaqit-salah](https://mounirhassan.github.io/mawaqit-salah/) - the APK for version 2.0.0, Android 8.0 or newer, free, installed directly (not from Google Play).
+
 This is the review build of version 2.0. It installs as its own app
 (`app.mounir.mawaqit2`) so it can sit next to the released `app.mounir.prayer`
 without touching it, and it starts with its own clean settings.
